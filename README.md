@@ -43,7 +43,7 @@ These are captures from the running **local** demo using fictional certificate d
 Python 3.9 or later is required. The local demo uses only the Python standard library.
 
 ```powershell
-cd C:\path\to\LEXICON\certify
+cd C:\path\to\CERTIFY
 python -m unittest discover -s tests -v
 python -m backend.local_server
 ```
@@ -86,21 +86,16 @@ The current environment used to assemble this project does **not** have AWS CLI 
 
 The deployment uses a shared issuer key because individual sign-in is outside this hackathon MVP. Restrict key access, rotate it after demos, and do not store it in browser local storage. The UI keeps it in session storage only.
 
-## Publish this project on GitHub
+## GitHub repository
 
-The current checkout is the existing **LEXICON** repository, not a CERTIFY repository. CERTIFY lives in its own folder so the unrelated LEXICON files and uncommitted changes stay untouched. No CERTIFY GitHub repository has been created or published yet; GitHub CLI and a confirmed GitHub account are not available in the current environment.
-
-After installing GitHub CLI and completing its browser-based sign-in, open PowerShell in this folder and create a separate public repository:
+CERTIFY is maintained independently in the public [`2605082/CERTIFY`](https://github.com/2605082/CERTIFY) repository. Clone it in its own directory:
 
 ```powershell
-gh auth login --web --hostname github.com --git-protocol https
-git init -b main
-git add .
-git commit -m "Build CERTIFY certificate verification MVP"
-gh repo create CERTIFY --public --source=. --remote=origin --push --description "Digital certificate registration and verification platform"
+git clone https://github.com/2605082/CERTIFY.git
+Set-Location CERTIFY
 ```
 
-Review the staged file list before committing. `.env`, local certificate data, generated SAM build files, and `samconfig.toml` are excluded; never force-add them. Choose a repository name and owner that are available in your GitHub account.
+Before committing changes, review the staged file list. `.env`, local certificate data, generated SAM build files, and `samconfig.toml` are excluded; never force-add them.
 
 ### Frontend configuration
 
@@ -135,7 +130,7 @@ Example verification request:
 ## Project layout
 
 ```text
-certify/
+.
   backend/               Lambda handler, certificate service and local storage
   docs/                  Architecture diagram, presentation and demo scripts
   frontend/               Amplify-ready HTML, CSS and JavaScript
