@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111a2b">
+    <meta name="description" content="Register and independently verify trusted digital certificates with CERTIFY.">
+    <title>CERTIFY — Credentials worth trusting</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="CERTIFY home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M16 3 27 7v8c0 7.3-4.6 12.2-11 14C9.6 27.2 5 22.3 5 15V7l11-4Z"/><path d="m11 15.8 3.2 3.2 6.9-7"/></svg>
+          </span>
+          <span>CERTIFY<span class="brand-period">.</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link" href="#home" data-page-link="home">Overview</a>
+          <a class="nav-link" href="#dashboard" data-page-link="dashboard">Issuer dashboard</a>
+          <a class="nav-link" href="#verify" data-page-link="verify">Verify a certificate</a>
+        </nav>
+        <a class="button button-dark topbar-action" href="#register">Register certificate <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+      </header>
+
+      <main>
+        <section class="page-section hero-section" id="page-home" data-page="home">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> TRUST, MADE VERIFIABLE</div>
+            <h1>Credentials worth<br>trusting<span class="accent-period">.</span></h1>
+            <p class="hero-description">A clear, dependable way to prove a certificate is genuine. Register once, verify in seconds, and give every achievement a trusted digital trail.</p>
+            <div class="hero-actions">
+              <a class="button button-accent" href="#verify">Verify a certificate <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="#register">Register a credential <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="hero-proof">
+              <div class="proof-icons" aria-hidden="true"><span>✓</span><span>◈</span><span>↗</span></div>
+              <p>Made for the people who issue, earn, and rely on credentials.</p>
+            </div>
+          </div>
+          <div class="hero-art" aria-label="Illustration of a digitally verified certificate">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="certificate-card">
+              <div class="certificate-topline"><span>ACADEMIC RECORDS</span><span>NO. 2026-00184</span></div>
+              <div class="certificate-seal"><svg viewBox="0 0 40 40"><path d="m20 3 5 5 7-1 1 7 5 6-5 5-1 7-7-1-5 5-5-5-7 1-1-7-5-5 5-6 1-7 7 1 5-5Z"/><path d="m13 20 5 5 10-11"/></svg></div>
+              <p class="certificate-kicker">CERTIFICATE OF ACHIEVEMENT</p>
+              <h2>Jordan Ellis</h2>
+              <p class="certificate-copy">has successfully completed the program</p>
+              <p class="certificate-program">Applied Data Science</p>
+              <div class="certificate-footer"><span>ISSUED 24 OCT 2026</span><span>Northstar Academy</span></div>
+              <div class="verified-stamp"><span class="stamp-check">✓</span><span><b>RECORD VERIFIED</b><small>REGISTERED & AUTHENTIC</small></span></div>
+            </div>
+            <div class="floating-note note-record"><span class="note-icon note-icon-green">✓</span><span><b>Record confirmed</b><small>Matched to issuer record</small></span></div>
+            <div class="floating-note note-qr"><div class="mini-qr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span><b>Scan to verify</b><small>Instant. Independent.</small></span></div>
+            <div class="art-caption"><span class="caption-line"></span> PROOF, WITHOUT THE PAPER CHASE</div>
+          </div>
+          <div class="hero-bottom">
+            <span>BUILT FOR CREDENTIAL TRUST</span>
+            <div class="trust-words"><span>UNIVERSITIES</span><span>EMPLOYERS</span><span>EVENT ORGANISERS</span></div>
+            <a href="#how-it-works">HOW IT WORKS <span aria-hidden="true">↓</span></a>
+          </div>
+        </section>
+
+        <section class="page-section content-section is-hidden" id="page-dashboard" data-page="dashboard">
+          <div class="section-heading">
+            <div><div class="eyebrow"><span class="eyebrow-dot"></span> ISSUER WORKSPACE</div><h1>Your credentials,<br><span class="muted-heading">at a glance.</span></h1></div>
+            <a class="button button-accent" href="#register">Register certificate <span aria-hidden="true">+</span></a>
+          </div>
+          <div class="issuer-key-panel">
+            <div><strong>Issuer access</strong><p>Your access key is held for this browser session only.</p></div>
+            <label class="key-field"><span class="visually-hidden">Issuer access key</span><input id="issuer-key" type="password" autocomplete="off" placeholder="Enter your issuer access key"><button id="save-key" class="button button-dark" type="button">Connect</button></label>
+            <span id="key-state" class="key-state">Not connected</span>
+          </div>
+          <div id="dashboard-message" class="inline-message" role="status" aria-live="polite"></div>
+          <div class="stat-grid" id="stat-grid">
+            <article class="stat-card stat-card-primary"><span class="stat-label">Total certificates</span><strong id="stat-total">—</strong><span class="stat-foot"><span class="status-pip pip-light"></span> Issued by your organisation</span><span class="stat-decoration">C</span></article>
+            <article class="stat-card"><span class="stat-label">Verified</span><strong id="stat-verified">—</strong><span class="stat-foot"><span class="status-pip pip-green"></span> Active and in good standing</span></article>
+            <article class="stat-card"><span class="stat-label">Revoked</span><strong id="stat-revoked">—</strong><span class="stat-foot"><span class="status-pip pip-red"></span> No longer valid</span></article>
+            <article class="stat-card"><span class="stat-label">Awaiting upload</span><strong id="stat-pending">—</strong><span class="stat-foot"><span class="status-pip pip-amber"></span> Registration not yet complete</span></article>
+          </div>
+          <section class="table-panel">
+            <div class="panel-heading"><div><p class="eyebrow-small">RECORDS</p><h2>Recent certificates</h2></div><span id="record-count" class="record-count">0 records</span></div>
+            <div class="table-wrap"><table><thead><tr><th>Certificate holder</th><th>Credential</th><th>Certificate ID</th><th>Issue date</th><th>Status</th><th>Action</th></tr></thead><tbody id="certificate-rows"><tr><td class="empty-row" colspan="6">Connect with your issuer key to load certificate records.</td></tr></tbody></table></div>
+          </section>
+          <p class="security-note">Issuer dashboard actions use a shared access key for this demo. For real deployments, integrate individual issuer authentication before accepting sensitive records.</p>
+        </section>
+
+        <section class="page-section content-section is-hidden" id="page-register" data-page="register">
+          <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> ISSUE WITH CONFIDENCE</div><h1>Register a<br><span class="muted-heading">certificate.</span></h1><p class="section-intro">Create a trusted digital record for an achievement. Your uploaded document stays in private storage.</p></div><div class="step-indicator"><span class="step-number">01</span><span>ISSUER REGISTRATION</span></div></div>
+          <div class="registration-layout">
+            <form id="registration-form" class="form-card">
+              <div class="form-card-heading"><span class="form-icon">✳</span><div><h2>Certificate details</h2><p>Enter the information exactly as it appears on the certificate.</p></div></div>
+              <label class="form-label">Certificate holder's full name<input name="recipientName" required maxlength="120" placeholder="e.g. Jordan Ellis" autocomplete="name"></label>
+              <label class="form-label">Credential or programme title<input name="certificateTitle" required maxlength="120" placeholder="e.g. Applied Data Science"></label>
+              <div class="form-row"><label class="form-label">Issuing organisation<input name="issuerName" required maxlength="120" placeholder="e.g. Northstar Academy"></label><label class="form-label">Issue date<input name="issueDate" type="date" required></label></div>
+              <label class="form-label">Certificate document
+                <span class="upload-control"><input name="document" id="document-file" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" required><span class="upload-icon">↑</span><span><b id="file-name">Choose a file or drag it here</b><small>PDF, PNG or JPEG · up to 10 MB</small></span><span class="upload-browse">Browse files</span></span>
+              </label>
+              <p class="form-privacy"><span>◈</span> Files are stored privately and never made publicly downloadable.</p>
+              <button class="button button-accent form-submit" type="submit"><span>Register certificate</span><span aria-hidden="true">→</span></button>
+              <div id="registration-message" class="inline-message" role="status" aria-live="polite"></div>
+            </form>
+            <aside class="process-card"><div class="process-card-glow"></div><p class="eyebrow-small">A TRUSTED RECORD IN THREE STEPS</p><div class="process-step"><span>01</span><div><strong>Enter the details</strong><p>Match the holder and award information on the original certificate.</p></div></div><div class="process-step"><span>02</span><div><strong>Securely upload</strong><p>We store your document in private, encrypted object storage.</p></div></div><div class="process-step"><span>03</span><div><strong>Share the proof</strong><p>Get a unique ID and QR code that anyone can verify independently.</p></div></div><div class="record-preview"><div class="preview-check">✓</div><div><strong>Registered on CERTIFY</strong><small>Every detail checked against an issuer record</small></div></div></aside>
+          </div>
+          <div id="registration-complete" class="registration-result is-hidden">
+            <div class="result-success-mark">✓</div><div><p class="eyebrow-small">REGISTRATION COMPLETE</p><h2>A trusted record, ready to share.</h2><p class="success-copy">Your certificate has been securely registered. Share the verification ID or QR code with the certificate holder.</p><div class="certificate-id-box"><span>CERTIFICATE ID</span><strong id="created-id"></strong><button id="copy-id" class="icon-button" type="button" aria-label="Copy certificate ID">⧉</button></div><a id="open-verification" class="text-link" href="#verify">Verify this certificate →</a></div><div class="qr-card"><div id="qr-code" aria-label="Certificate verification QR code"></div><span>SCAN TO VERIFY</span></div>
+          </div>
+        </section>
+
+        <section class="page-section content-section is-hidden" id="page-verify" data-page="verify">
+          <div class="verify-layout"><div class="verify-intro"><div class="eyebrow"><span class="eyebrow-dot"></span> INDEPENDENTLY CHECKED</div><h1>Real credentials.<br><span class="muted-heading">Clear answers.</span></h1><p>Check a certificate against the issuer's registered record. You will need the certificate ID and the holder's name.</p><div class="verification-promise"><span class="promise-icon">⌕</span><span><b>Details are matched, not assumed.</b><small>A missing record is not proof of fraud. Ask the issuer if you need help.</small></span></div><div class="verification-list"><span><i>01</i> Check the certificate ID</span><span><i>02</i> Match the certificate holder</span><span><i>03</i> Review the issuer's record</span></div></div>
+            <form id="verification-form" class="verify-card"><div class="verify-card-icon"><svg viewBox="0 0 32 32"><path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7"/><path d="m10 16 4 4 8-8"/></svg></div><p class="eyebrow-small">CERTIFICATE LOOKUP</p><h2>Check a credential</h2><p class="verify-card-copy">Enter details exactly as shown on the certificate.</p><label class="form-label">Certificate ID<input id="verify-id" name="certificateId" required placeholder="e.g. CERT-20261024-A1B2C3D4E5" autocomplete="off"></label><label class="form-label">Certificate holder's full name<input id="verify-name" name="recipientName" required placeholder="e.g. Jordan Ellis" autocomplete="name"></label><button class="button button-dark form-submit" type="submit"><span>Check certificate</span><span aria-hidden="true">→</span></button><div id="verification-message" class="inline-message" role="status" aria-live="polite"></div><div class="privacy-caption"><span>◈</span> Only the matching certificate record is shown.</div></form>
+          </div>
+          <div id="verification-result" class="verification-result is-hidden" aria-live="polite"></div>
+        </section>
+
+        <section class="home-how" id="how-it-works">
+          <div class="how-heading"><p class="eyebrow-small">BUILT AROUND THE RECORD</p><h2>Proof, without the<br>paper chase.</h2></div><div class="how-step"><span>01 / REGISTER</span><h3>A trusted issuer adds the record.</h3><p>Certificate details and a document fingerprint are securely recorded.</p></div><div class="how-step"><span>02 / SHARE</span><h3>One ID. One easy scan.</h3><p>Give the holder a unique certificate ID and QR verification link.</p></div><div class="how-step"><span>03 / VERIFY</span><h3>Check before you trust.</h3><p>See whether the registered details match, were revoked, or were not found.</p></div>
+        </section>
+      </main>
+      <footer class="footer"><a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3 27 7v8c0 7.3-4.6 12.2-11 14C9.6 27.2 5 22.3 5 15V7l11-4Z"/><path d="m11 15.8 3.2 3.2 6.9-7"/></svg></span><span>CERTIFY<span class="brand-period">.</span></span></a><span>Trust the record. Verify the details.</span><span>© 2026 CERTIFY</span></footer>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="/config.js"></script>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
