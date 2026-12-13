@@ -1,0 +1,113 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: CERTIFY private document storage and public certificate verification API.
+
+Parameters:
+  IssuerApiKey:
+    Type: String
+    NoEcho: true
+    MinLength: 24
+    Description: A unique, randomly generated key for issuer-only dashboard actions.
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 30
+    MemorySize: 256
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref CertificatesTable
+        BUCKET_NAME: !Ref CertificateDocuments
+        ISSUER_API_KEY: !Ref IssuerApiKey
+
+Resources:
+  CertifyApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - "*"
+        AllowHeaders:
+          - content-type
+          - x-issuer-key
+        AllowMethods:
+          - GET
+          - POST
+          - PUT
+          - OPTIONS
+        MaxAge: 300
+
+  CertifyFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: lambda_function.handler
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:PutItem
+                - dynamodb:Scan
+              Resource: !GetAtt CertificatesTable.Arn
+            - Effect: Allow
+              Action:
+                - s3:GetObject
+                - s3:PutObject
+              Resource: !Sub "${CertificateDocuments.Arn}/*"
+      Events:
+        CertifyRoutes:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CertifyApi
+            Path: /api/{proxy+}
+            Method: ANY
+
+  CertificatesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: certificateId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: certificateId
+          KeyType: HASH
+      SSESpecification:
+        SSEEnabled: true
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: false
+
+  CertificateDocuments:
+    Type: AWS::S3::Bucket
+    Properties:
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      CorsConfiguration:
+        CorsRules:
+          - AllowedOrigins:
+              - "*"
+            AllowedMethods:
+              - PUT
+            AllowedHeaders:
+              - "*"
+            MaxAge: 300
+
+Outputs:
+  ApiUrl:
+    Description: Base URL for the CERTIFY API.
+    Value: !Sub "https://${CertifyApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}"
+  CertificateTableName:
+    Value: !Ref CertificatesTable
+  PrivateDocumentsBucket:
+    Value: !Ref CertificateDocuments
